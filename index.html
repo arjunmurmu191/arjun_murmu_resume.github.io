@@ -1,16 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arjun Murmu Resume</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Surprise For You</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div>
-        <center><h1>Arjun Murmu</h1></center>
-        <h2>
-            CTTC BBSR
-        </h2>
+  <canvas id="sky"></canvas>
+  <button id="sound" aria-label="Toggle sound">🔊</button>
+
+  <!-- 1. Name -->
+  <section id="s-name" class="screen active">
+    <div class="card">
+      <div class="emoji">💌</div>
+      <h1>A secret surprise!</h1>
+      <p>First, tell me your name</p>
+      <form id="nameForm">
+        <input id="nameInput" type="text" placeholder="Type your name..." maxlength="20" autocomplete="off">
+        <button type="submit" class="btn">Next ➜</button>
+      </form>
     </div>
+  </section>
+
+  <!-- 2. Gift box -->
+  <section id="s-box" class="screen">
+    <h2 id="boxTitle"></h2>
+    <div id="gift" class="gift">
+      <div class="lid"><div class="bow">🎀</div></div>
+      <div class="base"></div>
+    </div>
+    <button id="openBtn" class="btn">🎁 Open</button>
+  </section>
+
+  <!-- 3. Happy New Year -->
+  <section id="s-wish" class="screen">
+    <h1 class="title" id="title"></h1>
+    <div class="year" id="year"></div>
+    <h2 id="sisName"></h2>
+    <p id="typed" class="typed"></p>
+    <p id="countdown" class="countdown"></p>
+    <p class="hint">✨ Tap anywhere for fireworks ✨</p>
+    <button id="nextBtn" class="btn">Next ➜</button>
+  </section>
+
+  <!-- 4. Wish cards -->
+  <section id="s-cards" class="screen">
+    <h2>Tap each card 💖</h2>
+    <div class="grid">
+      <button class="flip"><span class="inner"><span class="front">🌟</span><span class="back">May all your dreams come true</span></span></button>
+      <button class="flip"><span class="inner"><span class="front">😄</span><span class="back">Lots of laughter every day</span></span></button>
+      <button class="flip"><span class="inner"><span class="front">💪</span><span class="back">Good health and success</span></span></button>
+      <button class="flip"><span class="inner"><span class="front">🍫</span><span class="back">Unlimited chocolates (maybe!)</span></span></button>
+    </div>
+    <p id="final" class="final"></p>
+    <button id="replayBtn" class="btn">↻ Play again</button>
+  </section>
+
+  <script src="script.js"></script>
 </body>
 </html>
