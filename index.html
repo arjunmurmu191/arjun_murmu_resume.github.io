@@ -3,60 +3,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Surprise For You</title>
+<title>Arjun Murmu | Resume</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <canvas id="sky"></canvas>
-  <button id="sound" aria-label="Toggle sound">🔊</button>
-
-  <!-- 1. Name -->
-  <section id="s-name" class="screen active">
-    <div class="card">
-      <div class="emoji">💌</div>
-      <h1>A secret surprise!</h1>
-      <p>First, tell me your name</p>
-      <form id="nameForm">
-        <input id="nameInput" type="text" placeholder="Type your name..." maxlength="20" autocomplete="off">
-        <button type="submit" class="btn">Next ➜</button>
-      </form>
-    </div>
+  <section id="welcome">
+    <div class="avatar">AM</div>
+    <h1>Arjun Murmu</h1>
+    <p>Python &amp; Backend Developer · AI/ML</p>
+    <button id="enter" class="btn">View My Resume ➜</button>
   </section>
 
-  <!-- 2. Gift box -->
-  <section id="s-box" class="screen">
-    <h2 id="boxTitle"></h2>
-    <div id="gift" class="gift">
-      <div class="lid"><div class="bow">🎀</div></div>
-      <div class="base"></div>
-    </div>
-    <button id="openBtn" class="btn">🎁 Open</button>
+  <section id="loader" hidden>
+    <div class="spinner"></div>
+    <p id="status">Loading profile...</p>
+    <div class="bar"><span id="fill"></span></div>
   </section>
 
-  <!-- 3. Happy New Year -->
-  <section id="s-wish" class="screen">
-    <h1 class="title" id="title"></h1>
-    <div class="year" id="year"></div>
-    <h2 id="sisName"></h2>
-    <p id="typed" class="typed"></p>
-    <p id="countdown" class="countdown"></p>
-    <p class="hint">✨ Tap anywhere for fireworks ✨</p>
-    <button id="nextBtn" class="btn">Next ➜</button>
-  </section>
+  <div id="site" hidden>
+    <nav>
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+      <a href="#education">Education</a><a href="#contact">Contact</a>
+      <button id="theme" aria-label="Change theme">🌓</button>
+    </nav>
 
-  <!-- 4. Wish cards -->
-  <section id="s-cards" class="screen">
-    <h2>Tap each card 💖</h2>
-    <div class="grid">
-      <button class="flip"><span class="inner"><span class="front">🌟</span><span class="back">May all your dreams come true</span></span></button>
-      <button class="flip"><span class="inner"><span class="front">😄</span><span class="back">Lots of laughter every day</span></span></button>
-      <button class="flip"><span class="inner"><span class="front">💪</span><span class="back">Good health and success</span></span></button>
-      <button class="flip"><span class="inner"><span class="front">🍫</span><span class="back">Unlimited chocolates (maybe!)</span></span></button>
-    </div>
-    <p id="final" class="final"></p>
-    <button id="replayBtn" class="btn">↻ Play again</button>
-  </section>
+    <header>
+      <div class="avatar">AM</div>
+      <h1>Arjun Murmu</h1>
+      <h2><span id="role"></span><span class="cursor">|</span></h2>
+      <a class="btn" href="Arjun_Murmu_Resume.pdf" download>⬇ Download Resume</a>
+    </header>
 
+    <main>
+      <section id="about" class="reveal">
+        <h3>Career Objective</h3>
+        <p>Computer Science graduate with hands-on experience in Python programming, backend development, database management and software application development. Familiar with C/C++, Linux, Git, REST APIs and software development fundamentals. Experienced in developing and debugging Python-based applications and implementing database operations. Eager to contribute problem-solving and programming skills to build, maintain and improve scalable software systems.</p>
+      </section>
+
+      <section id="skills" class="reveal">
+        <h3>Technical Skills</h3>
+        <div id="filters"></div>
+        <div id="chips"></div>
+      </section>
+
+      <section id="projects" class="reveal">
+        <h3>Projects <small>(tap to expand)</small></h3>
+        <details>
+          <summary>🚗 AI-Based Driver Drowsiness Detection System</summary>
+          <p class="tags">Python · OpenCV · TensorFlow · CNN</p>
+          <ul>
+            <li>Developed a computer vision application using CNN models to identify eye states and yawning for driver fatigue detection.</li>
+            <li>Implemented image preprocessing, model training and real-time webcam/video detection using OpenCV.</li>
+            <li>Evaluated model predictions and investigated classification reliability during testing.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>🩺 AI Medical Assistant (PDF-based RAG)</summary>
+          <p class="tags">Python · LangChain · LLM · Vector Database</p>
+          <ul>
+            <li>Developed a Retrieval-Augmented Generation (RAG) application integrating PDF documents with an LLM.</li>
+            <li>Implemented document loading, text splitting, embeddings and vector database retrieval.</li>
+            <li>Explored contextual information retrieval and web search integration for response generation.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>🎫 AI Customer Support Ticket Classifier</summary>
+          <p class="tags">Python · Scikit-learn · DistilBERT · FastAPI</p>
+          <ul>
+            <li>Built a text classification system using TF-IDF and Logistic Regression to categorize customer support tickets.</li>
+            <li>Explored DistilBERT-based classification and integrated model functionality with FastAPI and Streamlit.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="education" class="reveal">
+        <h3>Education</h3>
+        <div class="time"><b>2026 – Present</b><p>Master Certificate Course in AI, ML and IoT<br><small>Central Tool Room &amp; Training Centre (CTTC)</small></p></div>
+        <div class="time"><b>2022 – 2026</b><p>B.Tech in Computer Science and Engineering<br><small>Veer Surendra Sai University of Technology</small></p></div>
+        <div class="time"><b>2019 – 2021</b><p>Science Stream<br><small>Ravenshaw Higher Secondary School</small></p></div>
+        <div class="time"><b>2016 – 2019</b><p>Matriculation<br><small>U N High School</small></p></div>
+      </section>
+
+      <section class="reveal">
+        <h3>Certifications</h3>
+        <ul>
+          <li>SAP Certified Associate – Back-End Developer – ABAP Cloud (January 2026)</li>
+          <li>Data Analytics Job Simulation, Forage (August 2025)</li>
+          <li>Getting Started with Linux Fundamentals 9.1 (February 2025)</li>
+        </ul>
+      </section>
+
+      <section id="contact" class="reveal">
+        <h3>Contact</h3>
+        <p><a href="mailto:murmuarjun88@gmail.com">✉ murmuarjun88@gmail.com</a></p>
+        <p><a href="tel:+919556926125">📞 +91 95569 26125</a></p>
+        <p><a href="https://github.com/Arjun-murmu" target="_blank" rel="noopener">💻 GitHub</a></p>
+        <p><a href="https://www.linkedin.com/in/arjun-murmu" target="_blank" rel="noopener">🔗 LinkedIn</a></p>
+        <button id="copy" class="btn">Copy email</button>
+      </section>
+    </main>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>
