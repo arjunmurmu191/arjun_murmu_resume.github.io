@@ -1,23 +1,10 @@
 const $ = id => document.getElementById(id);
 
-// Click -> 2 seconds processing -> open site
-$("enter").onclick = () => {
-  $("welcome").hidden = true;
-  $("loader").hidden = false;
-  requestAnimationFrame(() => requestAnimationFrame(() => $("fill").classList.add("go")));
-  setTimeout(() => $("status").textContent = "Almost ready...", 1100);
-  setTimeout(openSite, 2000);
-};
-
-function openSite() {
-  $("loader").hidden = true;
-  $("site").hidden = false;
-  type();
-  const watcher = new IntersectionObserver(items => items.forEach(i => {
-    if (i.isIntersecting) i.target.classList.add("show");
-  }), { threshold: 0.1 });
-  document.querySelectorAll(".reveal").forEach(s => watcher.observe(s));
-}
+// Fade sections in while scrolling
+const watcher = new IntersectionObserver(items => items.forEach(i => {
+  if (i.isIntersecting) i.target.classList.add("show");
+}), { threshold: 0.1 });
+document.querySelectorAll(".reveal").forEach(s => watcher.observe(s));
 
 // Typing effect
 const roles = ["Python Developer", "Backend Developer", "AI / ML Learner", "CSE Graduate"];
@@ -69,3 +56,5 @@ $("copy").onclick = async () => {
     $("copy").textContent = "Couldn't copy, please select the email";
   }
 };
+
+type();
